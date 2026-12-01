@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About — REDUCED</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="frame">
+
+    <aside class="left">
+      <nav class="nav">
+        <a class="site" href="index.html">REDUCED</a>
+        <span class="current">About</span>
+        <span></span>
+      </nav>
+
+      <div class="row head" aria-hidden="true">
+        <span>No.</span><span>Section</span><span></span><span class="yr"></span>
+      </div>
+      <div class="list toc">
+        <a class="row" href="#information"><span>00</span><span>Information</span><span></span><span class="yr"></span></a>
+        <a class="row" href="#concept"><span>01</span><span>Concept</span><span></span><span class="yr"></span></a>
+        <a class="row" href="#research"><span>02</span><span>Research</span><span></span><span class="yr"></span></a>
+        <a class="row" href="#experiment"><span>03</span><span>Visual Experiment</span><span></span><span class="yr"></span></a>
+        <a class="row" href="index.html"><span>→</span><span>Transformations</span><span></span><span class="yr">50</span></a>
+      </div>
+
+      <div class="foot">
+        <span class="clock" id="clock">00:00:00</span>
+        <a href="https://www.instagram.com/cori0401/" target="_blank" rel="noopener">Instagram</a>
+        <span></span>
+      </div>
+    </aside>
+
+    <main class="right text">
+      <div class="heading">About</div>
+
+      <section id="information">
+        <h2>Information</h2>
+        <p class="big">REDUCED transforms fifty Renaissance oil paintings into flat graphic compositions, using one set of rules for every work.</p>
+        <p>REDUCED is a book and a website by Cori Jin, Communication Design, Parsons School of Design, 2026. The book collects the research and the fifty paired images; this website shows each transformation next to the painting it came from.</p>
+      </section>
+
+      <section id="concept">
+        <h2>01 Concept</h2>
+        <p class="big">Transform the classic paintings from the Renaissance period to modernism into simpler visual forms, and study how simplification affects the recognition value, visual expressiveness and meaning of the works.</p>
+        <p>This chapter introduces the main idea behind the book: transforming Renaissance oil paintings into contemporary flat graphic designs. It explains the purpose of the project and explores how simplifying an image can change its appearance while preserving its original visual identity.</p>
+      </section>
+
+      <section id="research">
+        <h2>02 Research</h2>
+        <p>This chapter provides academic support for the project’s concept through selected articles on Renaissance painting, abstraction, and modernist visual language. By examining the transition from realistic representation to simplified geometric forms, the research establishes a theoretical foundation for the transformation process and supports the visual decisions made throughout the project.</p>
+        <p class="note">The full essays are printed in the book. Sources:</p>
+        <div class="ref"><span>Piet Mondrian, Composition with Red, Blue, and Yellow</span><span class="by">Dr. Stephanie Chadwick</span></div>
+        <div class="ref"><span>Northern Italian Renaissance Painting</span><span class="by">Andrea Bayer</span></div>
+        <div class="ref"><span>Who created the first abstract artwork?</span><span class="by">Dr. Charles Cramer and Dr. Kim Grant</span></div>
+      </section>
+
+      <section id="experiment">
+        <h2>03 Visual Experiment</h2>
+        <p>This chapter focuses on my own visual transformations of fifty Renaissance oil paintings. To create a consistent design process, I established three rules for myself. I apply these same rules to all fifty paintings, creating a series of flat graphic designs that demonstrate how different artworks can be reinterpreted through one visual system.</p>
+        <ol>
+          <li><span>Rule 01</span><span>Squares Only</span></li>
+          <li><span>Rule 02</span><span>Maximum 5 Colors</span></li>
+          <li><span>Rule 03</span><span>Preserve Composition</span></li>
+        </ol>
+      </section>
+    </main>
+
+  </div>
+
+  <script>
+    const clock = document.getElementById('clock');
+    function tick() {
+      clock.textContent = new Date().toLocaleTimeString('en-GB', { timeZone: 'America/New_York', hour12: false }) + ' NYC';
+    }
+    tick();
+    setInterval(tick, 1000);
+  </script>
+</body>
+</html>
