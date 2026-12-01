@@ -228,3 +228,16 @@ a:hover { color: var(--mute); }
 .serif-essay p, .serif-essay blockquote, .serif-essay h3 { font-family: var(--serif); }
 .serif-essay p { font-size: 13.5px; }
 .serif-essay blockquote { font-size: 22px; }
+
+/* ---------- left column: all Bodoni, one size on every page ---------- */
+.left, .left .row span, .left .nav .site, .toc .row span:nth-child(2), .list .row span:nth-child(2) {
+  font-family: var(--serif);
+  font-size: 19px;
+  line-height: 1.2;
+}
+.left .row { padding: 6px 0 5px; }
+.left .row, .left .nav { grid-template-columns: 44px 1.7fr 1.1fr 112px; }
+.toc .row, .left .row.toc-head { grid-template-columns: 56px 1fr 0 0; }
+.left .row span { white-space: normal; }
+.left .row, .left .nav { column-gap: 12px; }
+.left .nav .site:hover { font-family: var(--sans); }

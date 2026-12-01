@@ -79,11 +79,3 @@ onScroll();
 if (location.hash && document.querySelector(location.hash)) {
   document.querySelector(location.hash).scrollIntoView();
 }
-
-// 3. Live clock (New York time), like the template
-const clock = document.getElementById('clock');
-function tick() {
-  clock.textContent = new Date().toLocaleTimeString('en-GB', { timeZone: 'America/New_York', hour12: false }) + ' NYC';
-}
-tick();
-setInterval(tick, 1000);

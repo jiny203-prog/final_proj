@@ -16,7 +16,7 @@
         <span></span>
       </nav>
 
-      <div class="row head" aria-hidden="true">
+      <div class="row head toc-head" aria-hidden="true">
         <span>No.</span><span>Section</span><span></span><span class="yr"></span>
       </div>
       <div class="list toc">
@@ -30,10 +30,6 @@
         <a class="row" href="index.html"><span>→</span><span>Transformations</span><span></span><span class="yr">50</span></a>
       </div>
 
-      <div class="foot">
-        <span class="clock" id="clock">00:00:00</span>
-        <span></span>
-      </div>
     </aside>
 
     <main class="right text">
@@ -128,13 +124,5 @@
 
   </div>
 
-  <script>
-    const clock = document.getElementById('clock');
-    function tick() {
-      clock.textContent = new Date().toLocaleTimeString('en-GB', { timeZone: 'America/New_York', hour12: false }) + ' NYC';
-    }
-    tick();
-    setInterval(tick, 1000);
-  </script>
 </body>
 </html>
