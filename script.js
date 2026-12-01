@@ -32,7 +32,8 @@ WORKS.forEach(w => {
              alt="${w.title}, ${w.artist}, ${w.year}" loading="lazy">
       </div>
     </div>
-    <div class="caption"><span>${w.artist}</span><span class="hint">Hover to see the original</span></div>`;
+    <div class="caption"><span>${w.artist}<span class="hint"> — Hover to see the original</span></span>
+      <span class="palette" title="Colours used">${w.palette.map(c => `<i style="background:${c}"></i>`).join('')}<em>${w.palette.length} colours</em></span></div>`;
   worksEl.appendChild(fig);
 });
 
@@ -40,7 +41,7 @@ WORKS.forEach(w => {
 const touch = window.matchMedia('(hover: none)').matches;
 document.querySelectorAll('.swap').forEach(s => {
   if (touch) {
-    s.closest('.work').querySelector('.hint').textContent = 'Tap to see the original';
+    s.closest('.work').querySelector('.hint').textContent = ' — Tap to see the original';
     s.addEventListener('click', () => s.classList.toggle('show'));
   }
 });
