@@ -31,20 +31,14 @@ WORKS.forEach(w => {
         <img class="orig" src="images/originals/${w.no}.jpg" width="${w.o[0]}" height="${w.o[1]}"
              alt="${w.title}, ${w.artist}, ${w.year}" loading="lazy">
       </div>
-    </div>
-    <div class="caption"><span>${w.artist}<span class="hint"> — Hover to see the original</span></span>
-      <span class="palette" title="Colours used">${w.palette.map(c => `<i style="background:${c}"></i>`).join('')}<em>${w.palette.length} colours</em></span></div>`;
+    </div>`;
   worksEl.appendChild(fig);
 });
 
 // tap to switch on touch screens
-const touch = window.matchMedia('(hover: none)').matches;
-document.querySelectorAll('.swap').forEach(s => {
-  if (touch) {
-    s.closest('.work').querySelector('.hint').textContent = ' — Tap to see the original';
-    s.addEventListener('click', () => s.classList.toggle('show'));
-  }
-});
+if (window.matchMedia('(hover: none)').matches) {
+  document.querySelectorAll('.swap').forEach(s => s.addEventListener('click', () => s.classList.toggle('show')));
+}
 
 // 2. Highlight the row of the transformation currently in view
 const rows = {};

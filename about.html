@@ -28,6 +28,7 @@
         <a class="row c-yellow sub" href="#essay-3"><span>02.3</span><span>Who created the first abstract artwork?</span><span></span><span class="yr"></span></a>
         <a class="row c-brick" href="#experiment"><span>03</span><span>Visual Experiment</span><span></span><span class="yr"></span></a>
         <a class="row" href="index.html"><span>→</span><span>Transformations</span><span></span><span class="yr">50</span></a>
+        <a class="row c-ink" href="#reduce"><span>04</span><span>Reduce Yours</span><span></span><span class="yr"></span></a>
       </div>
 
     </aside>
@@ -120,9 +121,97 @@
           <li><span>Rule 03</span><span>Preserve Composition</span></li>
         </ol>
       </section>
+
+      <section id="reduce">
+        <h2>04 Reduce Yours</h2>
+      <!-- Sends the form by email through FormSubmit (formsubmit.co). -->
+        <form id="reduce-form" class="reduce" action="https://formsubmit.co/jiny203@newschool.edu"
+              method="POST" enctype="multipart/form-data">
+          <input type="hidden" name="_subject" value="REDUCED — new image to transform">
+          <input type="hidden" name="_template" value="table">
+          <input type="hidden" name="_next" value="https://jiny203-prog.github.io/final_proj/about.html?sent=1#reduce">
+          <input type="text" name="_honey" class="honey" tabindex="-1" autocomplete="off">
+
+          <label class="drop" id="drop">
+            <input type="file" name="attachment" id="file" accept="image/*" required>
+            <img id="preview" alt="">
+            <span class="intro" aria-hidden="true">
+              <span class="intro-lead">A small game: get your own transformation.</span>
+              <span>Drop in a photo of your own. It will be sent to my email, and I will draw its transformation by hand, following my three rules, then send it back to you. Just leave your email below.</span>
+              <span class="intro-rules"><span>Rule 01</span><span>Squares Only</span><span>Rule 02</span><span>Maximum 5 Colors</span><span>Rule 03</span><span>Preserve Composition</span></span>
+            </span>
+            <span class="drop-text" id="drop-text">Drop an image here<br><em>or click to choose — JPG / PNG, up to 10 MB</em></span>
+          </label>
+
+          <div class="field"><span>Name</span><input type="text" name="name" required></div>
+          <div class="field"><span>Email</span><input type="email" name="email" required></div>
+          <div class="field"><span>Note</span><input type="text" name="note" placeholder="Optional — title, artist, anything"></div>
+
+          <button type="submit" class="send" id="send">Send to be reduced →</button>
+          <p class="status" id="status"></p>
+        </form>
+
+        <div class="thanks" id="thanks" hidden>
+          <p class="big">Received. Your image is on its way to be reduced.</p>
+          <p><a href="about.html#reduce">Send another →</a></p>
+        </div>
+      </section>
     </main>
 
   </div>
 
+  <script>
+    const form = document.getElementById('reduce-form');
+    const input = document.getElementById('file');
+    const drop = document.getElementById('drop');
+    const preview = document.getElementById('preview');
+    const dropText = document.getElementById('drop-text');
+    const status = document.getElementById('status');
+    const LIMIT = 9.5 * 1024 * 1024;
+
+    if (new URLSearchParams(location.search).has('sent')) {
+      form.hidden = true;
+      document.getElementById('thanks').hidden = false;
+      document.getElementById('reduce').scrollIntoView();
+    }
+
+    // shrink large photos so the email stays under the 10 MB limit
+    async function shrink(file) {
+      const img = await createImageBitmap(file);
+      const scale = Math.min(1, 2400 / Math.max(img.width, img.height));
+      const c = document.createElement('canvas');
+      c.width = Math.round(img.width * scale);
+      c.height = Math.round(img.height * scale);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      const blob = await new Promise(r => c.toBlob(r, 'image/jpeg', 0.88));
+      return new File([blob], file.name.replace(/\.\w+$/, '') + '.jpg', { type: 'image/jpeg' });
+    }
+
+    async function use(file) {
+      if (!file || !file.type.startsWith('image/')) { status.textContent = 'Please choose an image file.'; return; }
+      status.textContent = '';
+      if (file.size > LIMIT) {
+        status.textContent = 'Large image — resizing…';
+        try { file = await shrink(file); status.textContent = ''; }
+        catch { status.textContent = 'This image is over 10 MB. Please choose a smaller one.'; return; }
+      }
+      const dt = new DataTransfer();
+      dt.items.add(file);
+      input.files = dt.files;
+      preview.src = URL.createObjectURL(file);
+      drop.classList.add('has');
+      dropText.innerHTML = file.name + '<br><em>click to change</em>';
+    }
+
+    input.addEventListener('change', () => use(input.files[0]));
+    ['dragenter', 'dragover'].forEach(e => drop.addEventListener(e, ev => { ev.preventDefault(); drop.classList.add('over'); }));
+    ['dragleave', 'drop'].forEach(e => drop.addEventListener(e, ev => { ev.preventDefault(); drop.classList.remove('over'); }));
+    drop.addEventListener('drop', ev => use(ev.dataTransfer.files[0]));
+
+    form.addEventListener('submit', ev => {
+      if (!input.files.length) { ev.preventDefault(); status.textContent = 'Please add an image first.'; return; }
+      document.getElementById('send').textContent = 'Sending…';
+    });
+  </script>
 </body>
 </html>
