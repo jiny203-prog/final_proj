@@ -289,3 +289,12 @@ a:hover { color: var(--mute); }
 
 #reduce .drop { min-height: 44vh; }
 #reduce .thanks { margin-top: 10px; }
+
+/* ---------- About page: one sans-serif throughout (except essay 02.2) ---------- */
+.about-page, .about-page .left, .about-page .left .row span, .about-page .left .nav .site,
+.about-page .toc .row span:nth-child(2), .about-page .drop-text, .about-page .send,
+.about-page .intro-lead, .about-page .thanks .big {
+  font-family: var(--sans);
+}
+.about-page .serif-essay p, .about-page .serif-essay blockquote, .about-page .serif-essay h3 { font-family: var(--serif); }
+.about-page .toc a[href="#essay-2"] span:nth-child(2) { font-family: var(--serif); }
