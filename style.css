@@ -181,7 +181,8 @@ a:hover { color: var(--mute); }
   .right { padding-bottom: 20vh; }
   .row, .foot { grid-template-columns: 28px 1fr 96px; }
   .row span:nth-child(3) { display: none; }
-  .foot .clock { grid-column: 1 / 2; white-space: nowrap; }
+  .foot .clock { grid-column: 1 / 3; }
+  .foot a { text-align: right; }
   .nav { grid-template-columns: 28px 1fr 96px; }
   .work .info { grid-template-columns: 28px 1fr 96px; }
   .text .big { font-size: 18px; }
