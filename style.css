@@ -299,3 +299,6 @@ a:hover { color: var(--mute); }
 .about-page .serif-essay p, .about-page .serif-essay blockquote, .about-page .serif-essay h3 { font-family: var(--serif); }
 .about-page .toc a[href="#essay-2"] span:nth-child(2) { font-family: var(--serif); }
 .about-page .serif-essay .essay-head span:nth-child(2) { font-family: var(--serif); font-size: 15px; }
+.serif-essay .essay-title { font-family: var(--serif); font-size: 34px; line-height: 1.05; margin: 6px 0 14px; }
+.serif-essay .essay-sub { font-family: var(--serif); font-size: 20px; line-height: 1.2; font-style: italic; margin-bottom: 14px; }
+.serif-essay .essay-by { font-family: var(--serif); font-size: 13.5px; color: var(--mute); padding-bottom: 12px; margin-bottom: 18px; border-bottom: 1px solid #ddd; }
