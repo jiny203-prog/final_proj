@@ -302,3 +302,7 @@ a:hover { color: var(--mute); }
 .serif-essay .essay-title { font-family: var(--serif); font-size: 34px; line-height: 1.05; margin: 6px 0 14px; }
 .serif-essay .essay-sub { font-family: var(--serif); font-size: 20px; line-height: 1.2; font-style: italic; margin-bottom: 14px; }
 .serif-essay .essay-by { font-family: var(--serif); font-size: 13.5px; color: var(--mute); padding-bottom: 12px; margin-bottom: 18px; border-bottom: 1px solid #ddd; }
+.essay .essay-title { font-size: 34px; line-height: 1.05; letter-spacing: -0.01em; margin: 6px 0 14px; }
+.essay .essay-sub { font-size: 20px; line-height: 1.2; font-style: italic; margin-bottom: 14px; }
+.essay .essay-by { color: var(--mute); padding-bottom: 12px; margin-bottom: 18px; border-bottom: 1px solid #ddd; }
+.serif-essay .essay-by { font-size: 13.5px; }
