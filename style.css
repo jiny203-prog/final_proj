@@ -298,3 +298,4 @@ a:hover { color: var(--mute); }
 }
 .about-page .serif-essay p, .about-page .serif-essay blockquote, .about-page .serif-essay h3 { font-family: var(--serif); }
 .about-page .toc a[href="#essay-2"] span:nth-child(2) { font-family: var(--serif); }
+.about-page .serif-essay .essay-head span:nth-child(2) { font-family: var(--serif); font-size: 15px; }
