@@ -306,3 +306,4 @@ a:hover { color: var(--mute); }
 .essay .essay-sub { font-size: 20px; line-height: 1.2; font-style: italic; margin-bottom: 14px; }
 .essay .essay-by { color: var(--mute); padding-bottom: 12px; margin-bottom: 18px; border-bottom: 1px solid #ddd; }
 .serif-essay .essay-by { font-size: 13.5px; }
+.essay .essay-title { margin-top: 0; padding-top: 10px; border-top: 1px solid var(--rule); }
