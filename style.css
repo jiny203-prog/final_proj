@@ -317,3 +317,19 @@ a:hover { color: var(--mute); }
 /* no black bar on the current row */
 .row.active { background: none; color: inherit; }
 .row.active:hover { background: var(--brick); color: #fff; }
+
+/* logo: both versions sit in one cell on a shared baseline; hover only swaps which is visible,
+   so neither REDUCED nor the links next to it move */
+.left .nav { align-items: start; }
+.left .nav .site, .left .nav .site:hover {
+  display: inline-grid; align-items: baseline; justify-items: start;
+  height: auto; line-height: 24px; font-weight: 400;
+}
+.left .nav .site > span { grid-area: 1 / 1; font-size: 19px; line-height: 24px; }
+.left .nav .site .logo-serif { font-family: var(--serif); }
+.left .nav .site .logo-sans { font-family: var(--sans); opacity: 0; }
+.left .nav .site:hover .logo-serif { opacity: 0; }
+.left .nav .site:hover .logo-sans { opacity: 1; }
+.about-page .left .nav .site .logo-serif { opacity: 0; }
+.about-page .left .nav .site .logo-sans { opacity: 1; }
+.left .nav > a:not(.site), .left .nav > span { line-height: 24px; padding-top: 0; }
