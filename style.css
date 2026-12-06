@@ -310,3 +310,10 @@ a:hover { color: var(--mute); }
 
 /* original fills exactly the same box as the transformation */
 .swap .orig { object-fit: cover; object-position: center; }
+
+/* logo: serif → sans on hover without the baseline jumping */
+.left .nav { align-items: baseline; }
+.left .nav .site, .left .nav .site:hover { line-height: 24px; height: 24px; font-weight: 400; }
+/* no black bar on the current row */
+.row.active { background: none; color: inherit; }
+.row.active:hover { background: var(--brick); color: #fff; }
