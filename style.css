@@ -358,3 +358,5 @@ a:hover { color: var(--mute); }
 .about-page .status { color: var(--ink); }
 .about-page .status b { font-weight: 500; color: var(--brick); }
 .about-page .status a { text-decoration: underline; }
+.intro-steps { display: grid; grid-template-columns: 40px 1fr; row-gap: 6px; }
+.about-page .intro-steps span { font-size: 17px; line-height: 1.4; }
