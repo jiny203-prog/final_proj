@@ -355,3 +355,6 @@ a:hover { color: var(--mute); }
 .about-page .serif-essay .essay-by, .about-page .serif-essay .source { font-size: 15px; }
 .about-page .text .big { font-size: 26px; }
 .about-page .essay .essay-sub { font-size: 22px; }
+.about-page .status { color: var(--ink); }
+.about-page .status b { font-weight: 500; color: var(--brick); }
+.about-page .status a { text-decoration: underline; }
