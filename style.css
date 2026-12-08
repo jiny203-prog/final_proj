@@ -333,3 +333,14 @@ a:hover { color: var(--mute); }
 .about-page .left .nav .site .logo-serif { opacity: 0; }
 .about-page .left .nav .site .logo-sans { opacity: 1; }
 .left .nav > a:not(.site), .left .nav > span { line-height: 24px; padding-top: 0; }
+
+/* About: larger reading text */
+.about-page .text { max-width: 38em; }
+.about-page .text p, .about-page .text .ref, .about-page .text ol li,
+.about-page .essay h3, .about-page .field, .about-page .intro span:not(.intro-lead) { font-size: 15px; line-height: 1.5; }
+.about-page .text h2, .about-page .text .heading { font-size: 15px; }
+.about-page .essay .essay-by, .about-page .essay .source { font-size: 13px; line-height: 1.45; }
+.about-page .serif-essay p:not(.essay-by):not(.source):not(.essay-sub) { font-size: 17px; line-height: 1.5; }
+.about-page .serif-essay .essay-by, .about-page .serif-essay .source { font-size: 14px; }
+.about-page .text .big { font-size: 24px; line-height: 1.2; }
+.about-page .essay .essay-sub { font-size: 21px; line-height: 1.25; }
