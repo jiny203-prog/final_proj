@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>About — REDUCED</title>
-  <link rel="stylesheet" href="style.css?v=202612081405">
+  <link rel="stylesheet" href="style.css?v=202612081408">
 </head>
 <body class="about-page">
   <div class="frame">
@@ -131,12 +131,8 @@
 
       <section id="reduce">
         <h2>04 Reduce Yours</h2>
-      <!-- Sends the form by email through FormSubmit (formsubmit.co). -->
-        <form id="reduce-form" class="reduce" action="https://formsubmit.co/jiny203@newschool.edu"
-              method="POST" enctype="multipart/form-data">
-          <input type="hidden" name="_subject" value="REDUCED — new image to transform">
-          <input type="hidden" name="_template" value="table">
-          <input type="hidden" name="_next" value="https://jiny203-prog.github.io/final_proj/about.html?sent=1#reduce">
+      <!-- Sends the image by email through a Google Apps Script (apps-script.gs). -->
+        <form id="reduce-form" class="reduce">
           <input type="text" name="_honey" class="honey" tabindex="-1" autocomplete="off">
 
           <label class="drop" id="drop">
@@ -147,7 +143,7 @@
               <span>Drop in a photo of your own. It will be sent to my email, and I will draw its transformation by hand, following my three rules, then send it back to you. Just leave your email below.</span>
               <span class="intro-rules"><span>Rule 01</span><span>Squares Only</span><span>Rule 02</span><span>Maximum 5 Colors</span><span>Rule 03</span><span>Preserve Composition</span></span>
             </span>
-            <span class="drop-text" id="drop-text">Drop an image here<br><em>or click to choose — JPG / PNG, up to 10 MB</em></span>
+            <span class="drop-text" id="drop-text">Drop an image here<br><em>or click to choose — JPG / PNG</em></span>
           </label>
 
           <div class="field"><span>Name</span><input type="text" name="name" required></div>
@@ -185,7 +181,7 @@
     // shrink large photos so the email stays under the 10 MB limit
     async function shrink(file) {
       const img = await createImageBitmap(file);
-      const scale = Math.min(1, 2400 / Math.max(img.width, img.height));
+      const scale = Math.min(1, 2000 / Math.max(img.width, img.height));
       const c = document.createElement('canvas');
       c.width = Math.round(img.width * scale);
       c.height = Math.round(img.height * scale);
@@ -215,9 +211,37 @@
     ['dragleave', 'drop'].forEach(e => drop.addEventListener(e, ev => { ev.preventDefault(); drop.classList.remove('over'); }));
     drop.addEventListener('drop', ev => use(ev.dataTransfer.files[0]));
 
-    form.addEventListener('submit', ev => {
-      if (!input.files.length) { ev.preventDefault(); status.textContent = 'Please add an image first.'; return; }
-      document.getElementById('send').textContent = 'Sending…';
+    // Sends the image to Cori's email through her Google Apps Script (see apps-script.gs).
+    // Paste the Web app URL from the Apps Script "Deploy" step between the quotes:
+    const SCRIPT_URL = '';
+
+    const readAsBase64 = blob => new Promise((res, rej) => {
+      const r = new FileReader();
+      r.onload = () => res(r.result.split(',')[1]);
+      r.onerror = rej;
+      r.readAsDataURL(blob);
+    });
+
+    form.addEventListener('submit', async ev => {
+      ev.preventDefault();
+      if (form._honey.value) return;
+      if (!input.files.length) { status.textContent = 'Please add an image first.'; return; }
+      if (!SCRIPT_URL) { status.textContent = 'Sending is not set up yet — please try again soon.'; return; }
+      const send = document.getElementById('send');
+      send.disabled = true; send.textContent = 'Sending…'; status.textContent = '';
+      try {
+        const file = await shrink(input.files[0]);          // always send a light JPG
+        const body = new URLSearchParams({
+          name: form.name.value, email: form.email.value, note: form.note.value,
+          filename: file.name, type: file.type, data: await readAsBase64(file)
+        });
+        await fetch(SCRIPT_URL, { method: 'POST', mode: 'no-cors', body });
+        form.hidden = true;
+        document.getElementById('thanks').hidden = false;
+      } catch (err) {
+        send.disabled = false; send.textContent = 'Send to be reduced →';
+        status.textContent = 'Something went wrong. Please try again.';
+      }
     });
   </script>
 </body>
