@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>About — REDUCED</title>
-  <link rel="stylesheet" href="style.css?v=202612081416">
+  <link rel="stylesheet" href="style.css?v=202612081419">
 </head>
 <body class="about-page">
   <div class="frame">
@@ -28,7 +28,7 @@
         <a class="row c-yellow sub" href="#essay-3"><span>02.3</span><span>Who created the first abstract artwork?</span><span></span><span class="yr"></span></a>
         <a class="row c-brick" href="#experiment"><span>03</span><span>Visual Experiment</span><span></span><span class="yr"></span></a>
         <a class="row" href="index.html"><span>→</span><span>Transformations</span><span></span><span class="yr">50</span></a>
-        <a class="row c-ink" href="mailto:jiny203@newschool.edu?subject=REDUCED%20%E2%80%94%20reduce%20my%20image&body=Hi%20Cori%2C%0A%0AMy%20image%20is%20attached.%0A%0AName%3A%20%0ANote%3A%20"><span>04</span><span>Reduce Yours</span><span></span><span class="yr"></span></a>
+        <a class="row c-ink" href="#reduce"><span>04</span><span>Reduce Yours</span><span></span><span class="yr"></span></a>
       </div>
 
     </aside>
@@ -136,7 +136,7 @@
           <input type="text" name="_honey" class="honey" tabindex="-1" autocomplete="off">
 
           <label class="drop" id="drop">
-            <input type="file" name="attachment" id="file" accept="image/*" required>
+            <input type="file" name="attachment" id="file" accept="image/*">
             <img id="preview" alt="">
             <span class="intro" aria-hidden="true">
               <span class="intro-lead">A small game: get your own transformation.</span>
@@ -207,16 +207,20 @@
     ['dragleave', 'drop'].forEach(e => drop.addEventListener(e, ev => { ev.preventDefault(); drop.classList.remove('over'); }));
     drop.addEventListener('drop', ev => use(ev.dataTransfer.files[0]));
 
-    // No server: the visitor sends the image from their own mail app.
+    // Opens a new Gmail message to Cori in a new tab; the visitor attaches the image there.
     const TO = 'jiny203@newschool.edu';
     form.addEventListener('submit', ev => {
       ev.preventDefault();
       if (form._honey.value) return;
       const file = input.files[0];
       const body = 'Hi Cori,\n\nMy image is attached' + (file ? ' (' + file.name + ')' : '') + '.\n\nName: \nNote: ';
-      location.href = 'mailto:' + TO + '?subject=' + encodeURIComponent('REDUCED — reduce my image') + '&body=' + encodeURIComponent(body);
-      status.innerHTML = 'Your email app should open now — <b>attach your image</b> and send it. I will reply with your transformation.<br>' +
-        'If nothing opens, email it to <a href="mailto:' + TO + '">' + TO + '</a>.';
+      const url = 'https://mail.google.com/mail/?view=cm&fs=1' +
+        '&to=' + encodeURIComponent(TO) +
+        '&su=' + encodeURIComponent('REDUCED — reduce my image') +
+        '&body=' + encodeURIComponent(body);
+      window.open(url, '_blank', 'noopener');
+      status.innerHTML = 'Gmail opens in a new tab — <b>attach your image</b> and send it. I will reply with your transformation.<br>' +
+        'Not using Gmail? Email it to <a href="mailto:' + TO + '">' + TO + '</a>.';
     });
   </script>
 </body>
